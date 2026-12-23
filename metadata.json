@@ -1,0 +1,6 @@
+{
+  "name": "AniVora - Your Ultimate Entertainment Universe",
+  "description": "Your ultimate entertainment universe for movies, series, anime, live TV, and music streams.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

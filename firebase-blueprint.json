@@ -1,0 +1,29 @@
+{
+  "entities": {
+    "LandingStats": {
+      "title": "LandingStats",
+      "description": "Aggregate page-view counter document for the AniVora landing page.",
+      "type": "object",
+      "properties": {
+        "totalViews": {
+          "type": "integer",
+          "description": "Total real unique-session page views recorded by Firestore."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp of the latest atomic view increment."
+        }
+      },
+      "required": ["totalViews", "updatedAt"]
+    }
+  },
+  "firestore": {
+    "/stats/{statId}": {
+      "schema": {
+        "$ref": "#/entities/LandingStats"
+      },
+      "description": "Stores the public aggregate landing_page counter document."
+    }
+  }
+}

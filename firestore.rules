@@ -1,0 +1,49 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Global default-deny safety net
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    function isValidId(id) {
+      return id is string && id.size() > 0 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    function isValidLandingStats(data) {
+      return data.keys().hasAll(['totalViews', 'updatedAt'])
+        && data.keys().hasOnly(['totalViews', 'updatedAt'])
+        && data.totalViews is int
+        && data.totalViews >= 1
+        && data.updatedAt == request.time;
+    }
+
+    // Public aggregate landing-page view counter (stats/landing_page only)
+    match /stats/{statId} {
+      allow get: if isValidId(statId) && statId == 'landing_page';
+      allow list: if false;
+
+      allow create: if isValidId(statId)
+        && statId == 'landing_page'
+        && isValidLandingStats(incoming())
+        && incoming().totalViews == 1;
+
+      allow update: if isValidId(statId)
+        && statId == 'landing_page'
+        && isValidLandingStats(incoming())
+        && incoming().diff(existing()).affectedKeys().hasOnly(['totalViews', 'updatedAt'])
+        && existing().totalViews is int
+        && incoming().totalViews == existing().totalViews + 1;
+
+      allow delete: if false;
+    }
+  }
+}

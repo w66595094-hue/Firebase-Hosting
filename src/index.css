@@ -1,0 +1,669 @@
+@import "tailwindcss";
+
+:root {
+  --bg: #070b12;
+  --bg2: #0b1220;
+  --accent: #19d3c5;
+  --accent2: #3b82f6;
+  --text: #f4f7fb;
+  --muted: #9aa8bd;
+  --glass: rgba(255, 255, 255, 0.055);
+  --line: rgba(255, 255, 255, 0.14);
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 80px;
+    background-color: #070b12;
+    color: var(--text);
+    overflow-x: clip;
+    max-width: 100%;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+  }
+
+  body {
+    background-color: #070b12;
+    color: var(--text);
+    font: 16px/1.6 Inter, system-ui, sans-serif;
+    overflow-x: clip;
+    max-width: 100%;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+  }
+
+  h1, h2, h3, .font-sora {
+    font-family: Sora, Inter, sans-serif;
+    text-rendering: optimizeLegibility;
+  }
+
+  svg {
+    shape-rendering: geometricPrecision;
+  }
+}
+
+.hd-img {
+  image-rendering: -webkit-optimize-contrast;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+
+.grad-text {
+  background: linear-gradient(90deg, var(--accent), var(--accent2));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.btn-primary {
+  background: linear-gradient(90deg, var(--accent), var(--accent2));
+  color: #04101a;
+  transition: transform 0.2s ease;
+}
+
+.btn-primary:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 34px -6px var(--accent);
+}
+
+.btn-glass {
+  background: var(--glass);
+  border: 1px solid var(--line);
+  color: var(--text);
+  transition: background-color 0.2s ease, transform 0.2s ease;
+}
+
+.btn-glass:hover {
+  background: rgba(255, 255, 255, 0.1);
+  transform: translateY(-2px);
+}
+
+/* iOS-style Telegram Button */
+.tg-ios {
+  background: rgba(255, 255, 255, 0.09);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  backdrop-filter: blur(16px) saturate(1.8);
+  -webkit-backdrop-filter: blur(16px) saturate(1.8);
+  box-shadow: 0 6px 20px -8px rgba(0, 0, 0, 0.6), inset 0 1px 0 rgba(255, 255, 255, 0.18);
+  transition: transform 0.25s cubic-bezier(0.3, 1.4, 0.5, 1), background-color 0.2s ease;
+}
+
+.tg-ios:hover {
+  transform: translateY(-2px);
+  background: rgba(255, 255, 255, 0.14);
+  box-shadow: 0 12px 28px -10px rgba(42, 171, 238, 0.7), inset 0 1px 0 rgba(255, 255, 255, 0.25);
+}
+
+.tg-ic {
+  background: linear-gradient(180deg, #4fc3ff 0%, #2aabee 45%, #1a8fd0 100%);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.55), inset 0 -1px 0 rgba(0, 0, 0, 0.15), 0 4px 12px -2px rgba(34, 158, 217, 0.65);
+}
+
+/* Hero Poster Backdrop & Ambient Orbs */
+.hero-posters-bg {
+  position: absolute;
+  inset: -10%;
+  opacity: 0.2;
+  transform: rotate(-5deg);
+  filter: saturate(1.2);
+  -webkit-mask-image: linear-gradient(180deg, transparent, #000 25%, #000 70%, transparent);
+  mask-image: linear-gradient(180deg, transparent, #000 25%, #000 70%, transparent);
+}
+
+.hero-orb-1 {
+  background: radial-gradient(circle, var(--accent) 0%, transparent 65%);
+}
+
+.hero-orb-2 {
+  background: radial-gradient(circle, var(--accent2) 0%, transparent 65%);
+}
+
+/* Realistic Phone Bezel + Dynamic Island + Glass Sheen */
+.anivora-phone {
+  aspect-ratio: 1080 / 2436;
+  border: 6px solid #23262d;
+  border-radius: 42px;
+  background: var(--bg2);
+  overflow: hidden;
+  position: relative;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  outline: 1px solid transparent;
+  box-shadow: 0 0 0 1.5px rgba(148, 163, 184, 0.42), 0 0 0 3px #0c0d10, 0 34px 72px -22px rgba(25, 211, 197, 0.38);
+}
+
+.anivora-phone img {
+  image-rendering: -webkit-optimize-contrast;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+
+.anivora-phone::before {
+  content: "";
+  position: absolute;
+  top: 9px;
+  left: 50%;
+  width: 78px;
+  height: 22px;
+  border-radius: 12px;
+  background: #000;
+  transform: translateX(-50%);
+  z-index: 3;
+}
+
+.anivora-phone::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 34px;
+  background: linear-gradient(115deg, rgba(255, 255, 255, 0.18), transparent 32%);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.16);
+  pointer-events: none;
+  z-index: 4;
+}
+
+/* 3-Phone Hero Fan */
+.anivora-fan {
+  position: relative;
+  width: 100%;
+  max-width: 640px;
+  height: 676px;
+  margin: auto;
+  perspective: 1500px;
+}
+
+.anivora-fan .anivora-phone {
+  position: absolute;
+  top: 12px;
+  left: 50%;
+  width: 290px;
+  margin-left: -145px;
+  transition: transform 0.5s ease;
+  will-change: transform;
+}
+
+.anivora-fan .p-c {
+  z-index: 3;
+  animation: bob 6s ease-in-out infinite;
+}
+
+.anivora-fan .p-l {
+  z-index: 1;
+  transform: translateX(-56%) translateY(48px) rotateY(22deg) rotateZ(-5deg) scale(0.86);
+  filter: brightness(0.8);
+}
+
+.anivora-fan .p-r {
+  z-index: 2;
+  transform: translateX(56%) translateY(48px) rotateY(-22deg) rotateZ(5deg) scale(0.86);
+  filter: brightness(0.8);
+}
+
+.anivora-fan:hover .p-l {
+  transform: translateX(-62%) translateY(42px) rotateY(18deg) rotateZ(-6deg) scale(0.88);
+}
+
+.anivora-fan:hover .p-r {
+  transform: translateX(62%) translateY(42px) rotateY(-18deg) rotateZ(6deg) scale(0.88);
+}
+
+@keyframes bob {
+  50% {
+    transform: translateY(-10px);
+  }
+}
+
+@keyframes bobf {
+  50% {
+    transform: translateY(-8px);
+  }
+}
+
+.float-chip {
+  animation: bobf 5s ease-in-out infinite;
+  background: rgba(11, 18, 32, 0.86);
+  border: 1px solid var(--line);
+  will-change: transform;
+}
+
+.float-chip:hover {
+  border-color: var(--accent);
+}
+
+@media (max-width: 1023px) {
+  .anivora-fan {
+    height: 468px;
+    perspective: 1200px;
+  }
+
+  .anivora-fan .anivora-phone {
+    top: 10px;
+    width: 196px;
+    margin-left: -98px;
+    border-width: 5px;
+    border-radius: 34px;
+  }
+
+  .anivora-fan .anivora-phone::before {
+    top: 7px;
+    width: 60px;
+    height: 17px;
+    border-radius: 9px;
+  }
+
+  .anivora-fan .anivora-phone::after {
+    border-radius: 28px;
+  }
+
+  .anivora-fan .p-l {
+    transform: translateX(-54%) translateY(28px) rotateY(18deg) rotateZ(-5deg) scale(0.85);
+    filter: none;
+    opacity: 0.92;
+  }
+
+  .anivora-fan .p-r {
+    transform: translateX(54%) translateY(28px) rotateY(-18deg) rotateZ(5deg) scale(0.85);
+    filter: none;
+    opacity: 0.92;
+  }
+
+  .anivora-fan:hover .p-l {
+    transform: translateX(-54%) translateY(28px) rotateY(18deg) rotateZ(-5deg) scale(0.85);
+  }
+
+  .anivora-fan:hover .p-r {
+    transform: translateX(54%) translateY(28px) rotateY(-18deg) rotateZ(5deg) scale(0.85);
+  }
+}
+
+@media (max-width: 639px) {
+  .anivora-fan {
+    height: 368px;
+    perspective: 1000px;
+  }
+
+  .anivora-fan .anivora-phone {
+    top: 10px;
+    width: 152px;
+    margin-left: -76px;
+    border-width: 4px;
+    border-radius: 28px;
+  }
+
+  .anivora-fan .anivora-phone::before {
+    top: 6px;
+    width: 48px;
+    height: 14px;
+    border-radius: 8px;
+  }
+
+  .anivora-fan .anivora-phone::after {
+    border-radius: 23px;
+  }
+
+  .anivora-fan .p-l {
+    transform: translateX(-50%) translateY(22px) rotateY(18deg) rotateZ(-5deg) scale(0.84);
+  }
+
+  .anivora-fan .p-r {
+    transform: translateX(50%) translateY(22px) rotateY(-18deg) rotateZ(5deg) scale(0.84);
+  }
+
+  .anivora-fan:hover .p-l {
+    transform: translateX(-50%) translateY(22px) rotateY(18deg) rotateZ(-5deg) scale(0.84);
+  }
+
+  .anivora-fan:hover .p-r {
+    transform: translateX(50%) translateY(22px) rotateY(-18deg) rotateZ(5deg) scale(0.84);
+  }
+}
+
+/* Marquee */
+@keyframes mq {
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+.marquee-track {
+  display: flex;
+  width: max-content;
+  animation: mq 28s linear infinite;
+}
+
+/* Cards */
+.anivora-card {
+  background: rgba(18, 26, 42, 0.72);
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  transition: transform 0.25s ease, border-color 0.25s ease, background-color 0.25s ease;
+}
+
+.anivora-card:hover {
+  transform: translateY(-6px);
+  border-color: var(--accent);
+  background: rgba(25, 211, 197, 0.06);
+  box-shadow: 0 18px 40px -22px var(--accent);
+}
+
+.anivora-ic {
+  width: 52px;
+  height: 52px;
+  border-radius: 14px;
+  display: grid;
+  place-items: center;
+  background: linear-gradient(135deg, rgba(25, 211, 197, 0.22), rgba(59, 130, 246, 0.22));
+  border: 1px solid var(--line);
+}
+
+/* Screenshot Gallery */
+.shots-row {
+  display: flex;
+  gap: 30px;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  padding: 20px 20px 50px;
+  justify-content: center;
+  scrollbar-width: thin;
+}
+
+.shot-item {
+  flex: 0 0 232px;
+  scroll-snap-align: center;
+  text-align: center;
+  cursor: zoom-in;
+}
+
+.shot-item .anivora-phone {
+  width: 232px;
+  transition: transform 0.35s ease;
+}
+
+.shot-item:hover .anivora-phone {
+  transform: translateY(-10px);
+  box-shadow: 0 30px 70px -18px rgba(25, 211, 197, 0.5);
+}
+
+.shot-item:nth-child(even) {
+  margin-top: 42px;
+}
+
+.shot-item.pulse .anivora-phone {
+  transform: translateY(-14px);
+  box-shadow: 0 0 0 3px var(--accent), 0 30px 80px -10px var(--accent);
+}
+
+@media (max-width: 1100px) {
+  .shots-row {
+    justify-content: flex-start;
+  }
+
+  .shot-item:nth-child(even) {
+    margin-top: 0;
+  }
+}
+
+/* Download Banner */
+.dl-card {
+  border: 1px solid var(--line);
+  background: radial-gradient(ellipse at 50% 0, rgba(25, 211, 197, 0.2), transparent 60%), var(--bg2);
+}
+
+/* Scroll Reveal */
+.rv {
+  opacity: 0;
+  transform: translateY(24px);
+  transition: opacity 0.7s ease, transform 0.7s ease;
+}
+
+.rv.in {
+  opacity: 1;
+  transform: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .anivora-fan .p-c,
+  .float-chip,
+  .marquee-track {
+    animation: none;
+  }
+
+  .rv {
+    opacity: 1;
+    transform: none;
+  }
+
+  .btn-shimmer::after,
+  .btn-shimmer::before,
+  .btn-shimmer-soft::after,
+  .btn-telegram-shine::after,
+  .btn-telegram-shine::before,
+  .nav-pill-shimmer::after,
+  .hero-pill-shimmer::after {
+    animation: none;
+    opacity: 0;
+  }
+
+  .text-shimmer {
+    animation: none;
+  }
+}
+
+/* ==================== GPU-ONLY SHIMMER SYSTEM (NAVBAR, BUTTONS & HERO HIGHLIGHTS) ==================== */
+@keyframes shimmerCalm {
+  0% {
+    transform: translateX(-160%) skewX(-25deg);
+    opacity: 0;
+  }
+  8% {
+    opacity: 1;
+  }
+  38% {
+    opacity: 1;
+  }
+  44% {
+    transform: translateX(300%) skewX(-25deg);
+    opacity: 0;
+  }
+  100% {
+    transform: translateX(300%) skewX(-25deg);
+    opacity: 0;
+  }
+}
+
+@keyframes shimmerBright {
+  0% {
+    transform: translateX(-150%) skewX(-24deg);
+    opacity: 0;
+  }
+  10% {
+    opacity: 1;
+  }
+  52% {
+    opacity: 1;
+  }
+  62% {
+    transform: translateX(310%) skewX(-24deg);
+    opacity: 0;
+  }
+  100% {
+    transform: translateX(310%) skewX(-24deg);
+    opacity: 0;
+  }
+}
+
+@keyframes glowOpacityPulse {
+  0%, 100% {
+    opacity: 0.25;
+  }
+  50% {
+    opacity: 0.85;
+  }
+}
+
+@layer components {
+  .btn-shimmer,
+  .btn-shimmer-soft,
+  .btn-telegram-shine,
+  .nav-pill-shimmer,
+  .hero-pill-shimmer {
+    position: relative;
+    overflow: hidden;
+    isolation: isolate;
+  }
+}
+
+.btn-shimmer::after,
+.btn-shimmer-soft::after,
+.btn-telegram-shine::after,
+.nav-pill-shimmer::after,
+.hero-pill-shimmer::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  width: 38%;
+  pointer-events: none;
+  z-index: 1;
+  transform: translateX(-160%) skewX(-25deg);
+  will-change: transform, opacity;
+}
+
+.btn-shimmer::before,
+.btn-telegram-shine::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  z-index: 0;
+  will-change: opacity;
+  animation: glowOpacityPulse 2.1s ease-in-out infinite;
+}
+
+.btn-shimmer::before {
+  background: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.42) 0%,
+    rgba(255, 255, 255, 0.08) 48%,
+    rgba(255, 255, 255, 0) 100%
+  );
+}
+
+/* Primary CTA Buttons: bright glossy white diagonal double-streak (~1.9s cycle) */
+.btn-shimmer::after {
+  width: 48%;
+  background: linear-gradient(
+    90deg,
+    rgba(255, 255, 255, 0) 0%,
+    rgba(255, 255, 255, 0.32) 24%,
+    rgba(255, 255, 255, 0.88) 48%,
+    rgba(255, 255, 255, 0.45) 64%,
+    rgba(255, 255, 255, 0.72) 76%,
+    rgba(255, 255, 255, 0) 100%
+  );
+  animation: shimmerBright 1.95s ease-in-out infinite;
+}
+
+/* Secondary / Outline Buttons & Filter Tabs: ultra-soft sheen */
+.btn-shimmer-soft::after {
+  background: linear-gradient(
+    90deg,
+    rgba(255, 255, 255, 0) 0%,
+    rgba(255, 255, 255, 0.16) 50%,
+    rgba(255, 255, 255, 0) 100%
+  );
+  animation: shimmerCalm 3.6s ease-in-out infinite;
+}
+
+/* Join Telegram CTA Buttons: high-visibility glossy cyan/white sheen (~2.15s cycle) */
+.btn-telegram-shine::before {
+  background: radial-gradient(
+    ellipse at 50% 0%,
+    rgba(25, 211, 197, 0.28) 0%,
+    rgba(255, 255, 255, 0.12) 45%,
+    rgba(245, 158, 11, 0.08) 100%
+  );
+  animation-delay: -0.6s;
+}
+
+.btn-telegram-shine::after {
+  width: 46%;
+  background: linear-gradient(
+    90deg,
+    rgba(255, 255, 255, 0) 0%,
+    rgba(25, 211, 197, 0.26) 24%,
+    rgba(255, 255, 255, 0.65) 50%,
+    rgba(25, 211, 197, 0.34) 72%,
+    rgba(255, 255, 255, 0) 100%
+  );
+  animation: shimmerBright 2.15s ease-in-out infinite;
+  animation-delay: -0.55s;
+}
+
+/* Top Floating Pill Navbar: slim gentle shimmer sweep (~3.8s cycle) */
+.nav-pill-shimmer::after {
+  width: 28%;
+  background: linear-gradient(
+    90deg,
+    rgba(255, 255, 255, 0) 0%,
+    rgba(255, 255, 255, 0.18) 46%,
+    rgba(25, 211, 197, 0.14) 54%,
+    rgba(255, 255, 255, 0) 100%
+  );
+  animation: shimmerCalm 3.8s ease-in-out infinite;
+}
+
+/* Hero Highlight Badges & Floating Chips: subtle slow sheen (4.6s) */
+.hero-pill-shimmer::after {
+  width: 42%;
+  background: linear-gradient(
+    90deg,
+    rgba(255, 255, 255, 0) 0%,
+    rgba(255, 255, 255, 0.13) 50%,
+    rgba(255, 255, 255, 0) 100%
+  );
+  animation: shimmerCalm 4.6s ease-in-out infinite;
+}
+
+/* Steady Refined Cyan-to-Gold Gradient Text with Crisp Ambient Glow */
+.text-shimmer {
+  background: linear-gradient(
+    110deg,
+    #f4f7fb 0%,
+    #e2f7f6 38%,
+    #19d3c5 76%,
+    #fbbf24 100%
+  );
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  filter: drop-shadow(0 0 8px rgba(25, 211, 197, 0.14));
+}
+
+.text-shimmer-soft {
+  background: linear-gradient(
+    90deg,
+    #19d3c5 0%,
+    #38e8db 42%,
+    #fbbf24 100%
+  );
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  filter: drop-shadow(0 0 6px rgba(25, 211, 197, 0.12));
+}
+
+/* Subtle Stagger Delays */
+.sh-d1, .sh-d1::after { animation-delay: 0s !important; }
+.sh-d2, .sh-d2::after { animation-delay: -0.9s !important; }
+.sh-d3, .sh-d3::after { animation-delay: -1.8s !important; }
+.sh-d4, .sh-d4::after { animation-delay: -2.7s !important; }
+.sh-d5, .sh-d5::after { animation-delay: -3.6s !important; }
+.sh-d6, .sh-d6::after { animation-delay: -4.5s !important; }
+
+
+
+
